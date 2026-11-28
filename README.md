@@ -8,8 +8,8 @@
 Нужен установленный и запущенный Docker (Docker Desktop).
 
 ```
-git clone <адрес репозитория>
-cd geomuseum
+git clone https://github.com/VentidarimKin/BackendCourseWorkGeoMuseum.git
+cd BackendCourseWorkGeoMuseum
 docker compose up --build
 ```
 
