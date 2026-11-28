@@ -1,4 +1,4 @@
-<?php /** @var list<Museum\Domain\Exhibit> $exhibits */ /** @var array<string, string> $typeLabels */ ?>
+<?php /** @var list<Museum\Domain\Exhibit> $exhibits */ ?>
 <h1>Добро пожаловать в Геологический музей</h1>
 <p>Здесь собрана небольшая подборка экспонатов нашей коллекции.</p>
 
@@ -8,11 +8,8 @@
 <?php else: ?>
     <div class="cards">
         <?php foreach ($exhibits as $item): ?>
-            <article class="card">
-                <h3><?= e($item->title) ?></h3>
-                <p class="meta"><?= e($typeLabels[$item->type] ?? $item->type) ?><?php if ($item->findPlace): ?>, <?= e($item->findPlace) ?><?php endif; ?></p>
-                <p><?= e($item->description) ?></p>
-            </article>
+            <?php require __DIR__ . '/partials/exhibit_card.php'; ?>
         <?php endforeach; ?>
     </div>
+    <p class="more"><a href="/exhibits">Все экспонаты</a></p>
 <?php endif; ?>

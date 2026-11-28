@@ -6,19 +6,27 @@ namespace Museum\Presentation\Http;
 
 use Museum\Presentation\View;
 
-/** Единая точка входа: сопоставляет адрес запроса с обработчиком. */
+/**
+ * Единая точка входа: сопоставляет адрес запроса с обработчиком.
+ * В адресе можно указывать параметры: {name} (любой текст до «/») или {name:regex},
+ * например /exhibits/{id:\d+}. Значения параметров передаются обработчику массивом.
+ */
 final class Router
 {
-    /** @var array<string, array<string, callable>> */
+    /** @var list<array{method: string, regex: string, handler: callable}> */
     private array $routes = [];
 
     public function __construct(private readonly View $view)
     {
     }
 
-    public function get(string $path, callable $handler): void
+    public function get(string $pattern, callable $handler): void
     {
-        $this->routes['GET'][$path] = $handler;
+        $this->routes[] = [
+            'method' => 'GET',
+            'regex' => $this->compile($pattern),
+            'handler' => $handler,
+        ];
     }
 
     public function dispatch(string $method, string $uri): void
@@ -28,13 +36,29 @@ final class Router
             $path = rtrim($path, '/');
         }
 
-        $handler = $this->routes[$method][$path] ?? null;
-        if ($handler === null) {
-            http_response_code(404);
-            echo $this->view->render('errors/404', [], 'Страница не найдена');
-            return;
+        foreach ($this->routes as $route) {
+            if ($route['method'] !== $method) {
+                continue;
+            }
+            if (preg_match($route['regex'], $path, $matches) === 1) {
+                $params = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
+                echo ($route['handler'])($params);
+                return;
+            }
         }
 
-        echo $handler();
+        http_response_code(404);
+        echo $this->view->render('errors/404', [], 'Страница не найдена — Геологический музей');
+    }
+
+    private function compile(string $pattern): string
+    {
+        $regex = preg_replace_callback(
+            '/\{(\w+)(?::([^}]+))?\}/',
+            static fn (array $m): string => '(?P<' . $m[1] . '>' . ($m[2] ?? '[^/]+') . ')',
+            $pattern
+        );
+
+        return '#^' . $regex . '$#';
     }
 }

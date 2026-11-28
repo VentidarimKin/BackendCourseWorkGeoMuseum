@@ -12,4 +12,6 @@ interface ExhibitRepository
 {
     /** @return list<Exhibit> */
     public function findAll(): array;
+
+    public function findById(int $id): ?Exhibit;
 }

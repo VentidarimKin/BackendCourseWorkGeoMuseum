@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use Museum\Application\GetExhibit;
 use Museum\Application\ListExhibits;
 use Museum\Infrastructure\Database\Connection;
 use Museum\Infrastructure\Persistence\PdoExhibitRepository;
+use Museum\Presentation\Http\ExhibitController;
 use Museum\Presentation\Http\HomeController;
 use Museum\Presentation\Http\Router;
 use Museum\Presentation\View;
@@ -34,12 +36,16 @@ $exhibits = new PdoExhibitRepository($pdo);
 
 // Сценарии использования
 $listExhibits = new ListExhibits($exhibits);
+$getExhibit = new GetExhibit($exhibits);
 
 // Слой представления
 $view = new View(dirname(__DIR__) . '/templates');
 $home = new HomeController($listExhibits, $view);
+$exhibitPages = new ExhibitController($listExhibits, $getExhibit, $view);
 
 $router = new Router($view);
 $router->get('/', [$home, 'index']);
+$router->get('/exhibits', [$exhibitPages, 'index']);
+$router->get('/exhibits/{id:\d+}', [$exhibitPages, 'show']);
 
 return $router;

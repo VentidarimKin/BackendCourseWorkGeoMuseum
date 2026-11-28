@@ -1,4 +1,17 @@
-<?php /** @var string $content */ /** @var string $title */ ?>
+<?php
+/** @var string $content */
+/** @var string $title */
+
+// Пункты меню. Новые страницы добавляются сюда по мере появления.
+$menu = [
+    '/' => 'Главная',
+    '/exhibits' => 'Экспонаты',
+];
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$isActive = static fn (string $href): bool => $href === '/'
+    ? $currentPath === '/'
+    : ($currentPath === $href || str_starts_with($currentPath, $href . '/'));
+?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,7 +22,14 @@
 </head>
 <body>
 <header class="site-header">
-    <a class="logo" href="/">Геологический музей</a>
+    <div class="header-inner">
+        <a class="logo" href="/">Геологический музей</a>
+        <nav class="main-nav" aria-label="Основное меню">
+            <?php foreach ($menu as $href => $label): ?>
+                <a href="<?= e($href) ?>"<?= $isActive($href) ? ' class="active" aria-current="page"' : '' ?>><?= e($label) ?></a>
+            <?php endforeach; ?>
+        </nav>
+    </div>
 </header>
 <main class="container">
     <?= $content ?>
