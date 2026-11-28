@@ -1,6 +1,8 @@
-<?php /** @var list<Museum\Domain\Exhibit> $exhibits */ ?>
-<h1>Добро пожаловать в Геологический музей</h1>
-<p>Здесь собрана небольшая подборка экспонатов нашей коллекции.</p>
+<?php /** @var list<Museum\Domain\Exhibit> $exhibits */
+/** @var array<string, mixed> $museum */ ?>
+<h1><?= e($museum['name']) ?></h1>
+<p class="lead">Минералы, горные породы и окаменелости Урала. Музей основан в <?= (int) $museum['founded_year'] ?> году.
+    <a href="/about">Подробнее о музее</a></p>
 
 <h2>Экспонаты</h2>
 <?php if ($exhibits === []): ?>

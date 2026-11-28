@@ -8,6 +8,7 @@ use Museum\Infrastructure\Database\Connection;
 use Museum\Infrastructure\Persistence\PdoExhibitRepository;
 use Museum\Presentation\Http\ExhibitController;
 use Museum\Presentation\Http\HomeController;
+use Museum\Presentation\Http\InfoController;
 use Museum\Presentation\Http\Router;
 use Museum\Presentation\View;
 
@@ -39,13 +40,17 @@ $listExhibits = new ListExhibits($exhibits);
 $getExhibit = new GetExhibit($exhibits);
 
 // Слой представления
-$view = new View(dirname(__DIR__) . '/templates');
+$museum = require dirname(__DIR__) . '/config/museum.php';
+$view = new View(dirname(__DIR__) . '/templates', ['museum' => $museum]);
 $home = new HomeController($listExhibits, $view);
 $exhibitPages = new ExhibitController($listExhibits, $getExhibit, $view);
+$info = new InfoController($view);
 
 $router = new Router($view);
 $router->get('/', [$home, 'index']);
 $router->get('/exhibits', [$exhibitPages, 'index']);
 $router->get('/exhibits/{id:\d+}', [$exhibitPages, 'show']);
+$router->get('/about', [$info, 'about']);
+$router->get('/visit', [$info, 'visit']);
 
 return $router;

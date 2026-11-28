@@ -1,11 +1,14 @@
 <?php
 /** @var string $content */
 /** @var string $title */
+/** @var array<string, mixed> $museum */
 
 // Пункты меню. Новые страницы добавляются сюда по мере появления.
+// Переход на главную страницу выполняет название музея слева в шапке.
 $menu = [
-    '/' => 'Главная',
     '/exhibits' => 'Экспонаты',
+    '/visit' => 'Посетителям',
+    '/about' => 'О музее',
 ];
 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $isActive = static fn (string $href): bool => $href === '/'
@@ -23,7 +26,7 @@ $isActive = static fn (string $href): bool => $href === '/'
 <body>
 <header class="site-header">
     <div class="header-inner">
-        <a class="logo" href="/">Геологический музей</a>
+        <a class="logo" href="/" aria-label="На главную"><?= e($museum['short_name']) ?></a>
         <nav class="main-nav" aria-label="Основное меню">
             <?php foreach ($menu as $href => $label): ?>
                 <a href="<?= e($href) ?>"<?= $isActive($href) ? ' class="active" aria-current="page"' : '' ?>><?= e($label) ?></a>
@@ -35,6 +38,7 @@ $isActive = static fn (string $href): bool => $href === '/'
     <?= $content ?>
 </main>
 <footer class="site-footer">
+    <p><?= e($museum['name']) ?></p>
     <p>Учебный проект. Данные демонстрационные.</p>
 </footer>
 </body>

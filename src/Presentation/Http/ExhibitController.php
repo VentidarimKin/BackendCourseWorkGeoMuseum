@@ -27,7 +27,7 @@ final class ExhibitController
         return $this->view->render(
             'exhibits/index',
             ['exhibits' => $this->listExhibits->execute()],
-            'Экспонаты — Геологический музей'
+            'Экспонаты'
         );
     }
 
@@ -39,13 +39,13 @@ final class ExhibitController
 
         if ($exhibit === null) {
             http_response_code(404);
-            return $this->view->render('errors/404', [], 'Страница не найдена — Геологический музей');
+            return $this->view->render('errors/404', [], 'Страница не найдена');
         }
 
         return $this->view->render(
             'exhibits/show',
             ['exhibit' => $exhibit],
-            $exhibit->title . ' — Геологический музей'
+            $exhibit->title
         );
     }
 }

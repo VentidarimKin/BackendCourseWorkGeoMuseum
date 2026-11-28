@@ -48,7 +48,7 @@ final class Router
         }
 
         http_response_code(404);
-        echo $this->view->render('errors/404', [], 'Страница не найдена — Геологический музей');
+        echo $this->view->render('errors/404', [], 'Страница не найдена');
     }
 
     private function compile(string $pattern): string
