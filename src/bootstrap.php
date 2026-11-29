@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 use Museum\Application\GetExhibit;
 use Museum\Application\ListExhibits;
+use Museum\Application\ListNews;
+use Museum\Application\ListTicketTypes;
 use Museum\Infrastructure\Database\Connection;
 use Museum\Infrastructure\Persistence\PdoExhibitRepository;
+use Museum\Infrastructure\Persistence\PdoNewsRepository;
+use Museum\Infrastructure\Persistence\PdoTicketTypeRepository;
 use Museum\Presentation\Http\ExhibitController;
 use Museum\Presentation\Http\HomeController;
 use Museum\Presentation\Http\InfoController;
+use Museum\Presentation\Http\NewsController;
+use Museum\Presentation\Http\TicketController;
 use Museum\Presentation\Http\Router;
 use Museum\Presentation\View;
 
@@ -34,10 +40,14 @@ require __DIR__ . '/Presentation/helpers.php';
 // Внешний слой: подключение к базе и реализация хранилища
 $pdo = Connection::create();
 $exhibits = new PdoExhibitRepository($pdo);
+$ticketTypes = new PdoTicketTypeRepository($pdo);
+$newsItems = new PdoNewsRepository($pdo);
 
 // Сценарии использования
 $listExhibits = new ListExhibits($exhibits);
 $getExhibit = new GetExhibit($exhibits);
+$listTicketTypes = new ListTicketTypes($ticketTypes);
+$listNews = new ListNews($newsItems);
 
 // Слой представления
 $museum = require dirname(__DIR__) . '/config/museum.php';
@@ -45,11 +55,15 @@ $view = new View(dirname(__DIR__) . '/templates', ['museum' => $museum]);
 $home = new HomeController($listExhibits, $view);
 $exhibitPages = new ExhibitController($listExhibits, $getExhibit, $view);
 $info = new InfoController($view);
+$tickets = new TicketController($listTicketTypes, $view);
+$news = new NewsController($listNews, $view);
 
 $router = new Router($view);
 $router->get('/', [$home, 'index']);
 $router->get('/exhibits', [$exhibitPages, 'index']);
 $router->get('/exhibits/{id:\d+}', [$exhibitPages, 'show']);
+$router->get('/tickets', [$tickets, 'index']);
+$router->get('/news', [$news, 'index']);
 $router->get('/about', [$info, 'about']);
 $router->get('/visit', [$info, 'visit']);
 

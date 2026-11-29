@@ -50,3 +50,18 @@ img { max-width: 100%; height: auto; }
 .timeline { list-style: none; margin: 0; padding: 0; border-left: 3px solid #b9d0c2; }
 .timeline li { margin: 0 0 1rem; padding-left: 1rem; }
 .timeline .date { display: block; font-weight: 600; color: #2f6b4f; }
+
+/* Таблица билетов */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+.data-table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.data-table th, .data-table td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid #ddd8cc; vertical-align: top; }
+.data-table thead th { background: #e3efe8; color: #2f4a3b; }
+.data-table tbody th { font-weight: 600; white-space: nowrap; }
+.data-table .price { white-space: nowrap; font-weight: 600; }
+
+/* Лента новостей */
+.news-list { display: grid; gap: 1rem; }
+.news-item { background: #fff; border-radius: 8px; padding: 1rem 1.25rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.news-item h2 { margin: .25rem 0 .5rem; font-size: 1.25rem; }
+.news-item p:last-child { margin-bottom: 0; }
+.badge--event { background: #f4e6c8; color: #7a5a14; }

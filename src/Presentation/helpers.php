@@ -23,3 +23,26 @@ function excerpt(string $text, int $length = 140): string
 
     return rtrim($cut, " \t\n\r,.;:-") . '…';
 }
+
+/** Цена для показа посетителю: «300 ₽», «199,50 ₽» или «Бесплатно». */
+function price(string $amount): string
+{
+    $value = (float) $amount;
+    if ($value == 0.0) {
+        return 'Бесплатно';
+    }
+    $decimals = fmod($value, 1.0) === 0.0 ? 0 : 2;
+
+    return number_format($value, $decimals, ',', ' ') . "\u{00A0}₽";
+}
+
+/** Дата по-русски: «21 января 1890». */
+function ru_date(DateTimeInterface $date): string
+{
+    static $months = [
+        1 => 'января', 2 => 'февраля', 3 => 'марта', 4 => 'апреля', 5 => 'мая', 6 => 'июня',
+        7 => 'июля', 8 => 'августа', 9 => 'сентября', 10 => 'октября', 11 => 'ноября', 12 => 'декабря',
+    ];
+
+    return $date->format('j') . ' ' . $months[(int) $date->format('n')] . ' ' . $date->format('Y');
+}

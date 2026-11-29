@@ -1,7 +1,7 @@
 <?php /** @var list<Museum\Domain\Exhibit> $exhibits */
 /** @var array<string, mixed> $museum */ ?>
 <h1><?= e($museum['name']) ?></h1>
-<p class="lead">Минералы, горные породы и окаменелости Урала. Музей основан в <?= (int) $museum['founded_year'] ?> году.
+<p class="lead">Минералы, горные породы и окаменелости Урала, России и всего мира. Музей основан в <?= (int) $museum['founded_year'] ?> году.
     <a href="/about">Подробнее о музее</a></p>
 
 <h2>Экспонаты</h2>
