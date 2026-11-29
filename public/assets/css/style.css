@@ -35,7 +35,6 @@ img { max-width: 100%; height: auto; }
 .facts dt { color: #666; }
 .facts dd { margin: 0; font-weight: 600; }
 .model-section { margin-top: 2rem; }
-.model-viewer { min-height: 240px; display: flex; align-items: center; justify-content: center; background: #e6e2d8; border-radius: 8px; color: #7a7566; padding: 1rem; text-align: center; }
 
 @media (min-width: 720px) {
     }
@@ -90,3 +89,12 @@ img { max-width: 100%; height: auto; }
 .home-section { margin-top: 2.5rem; }
 .home-section h2 { margin-bottom: 1rem; }
 .news-item h3 { margin: .25rem 0 .5rem; font-size: 1.15rem; }
+
+/* Просмотр 3D-модели */
+.model-viewer { position: relative; height: 440px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 35%, #f4f1ea, #d9d4c6); }
+.model-viewer canvas { width: 100%; height: 100%; }
+.model-viewer-status { margin: 0; height: 100%; display: flex; align-items: center; justify-content: center; color: #666; padding: 1rem; text-align: center; }
+.model-viewer-toolbar { position: absolute; right: .75rem; bottom: .75rem; display: flex; gap: .4rem; }
+.model-viewer-toolbar button { min-width: 2.5rem; height: 2.5rem; padding: 0 .8rem; border: 0; border-radius: 8px; background: rgba(59, 74, 63, .85); color: #fff; font-size: 1rem; cursor: pointer; }
+.model-viewer-toolbar button:hover, .model-viewer-toolbar button:focus-visible { background: #2f3b32; }
+@media (max-width: 600px) { .model-viewer { height: 320px; } }

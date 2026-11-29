@@ -2,3 +2,5 @@
 .idea/
 public/uploads/*
 !public/uploads/.gitkeep
+# Личные рабочие заметки, в репозиторий не попадают
+WhatsDone.md

@@ -43,9 +43,21 @@ $facts = [
             <div id="model-viewer" class="model-viewer"
                  data-model-url="<?= e(public_url($exhibit->modelPath)) ?>"
                  data-model-format="<?= e($exhibit->modelFormat) ?>">
-                <p>Просмотр 3D-модели будет подключён на следующем шаге.</p>
+                <p class="model-viewer-status">Загрузка 3D-модели…</p>
             </div>
+            <noscript><p class="meta">Для просмотра 3D-модели нужен включённый JavaScript.</p></noscript>
+            <p class="meta">Перетащите модель мышью, чтобы повернуть. Приближение: кнопки «+» и «−»
+                или колесо мыши с зажатой клавишей Ctrl. Обычная прокрутка листает страницу.</p>
         </section>
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "/assets/vendor/three/build/three.module.js",
+                "three/addons/": "/assets/vendor/three/examples/jsm/"
+            }
+        }
+        </script>
+        <script type="module" src="/assets/js/model-viewer.js"></script>
     <?php endif; ?>
 </article>
 
