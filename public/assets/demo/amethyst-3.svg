@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Аметист, фото 3">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1648"/><stop offset="1" stop-color="#6a3fa3"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#g)"/><polygon points="811,670 816,489 903,411 966,489 961,670" fill="#c9a8f0" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="886" y1="670" x2="903" y2="411" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="426,620 410,291 449,150 550,291 566,620" fill="#b38be6" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="496" y1="620" x2="449" y2="150" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="659,572 641,403 694,330 817,403 835,572" fill="#b38be6" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="747" y1="572" x2="694" y2="330" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="659,710 681,491 839,397 905,491 883,710" fill="#c9a8f0" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="771" y1="710" x2="839" y2="397" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="275,687 265,502 353,423 479,502 489,687" fill="#b38be6" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="382" y1="687" x2="353" y2="423" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="763,803 754,559 834,455 946,559 955,803" fill="#c9a8f0" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="859" y1="803" x2="834" y2="455" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="594,658 570,316 621,170 764,316 788,658" fill="#c9a8f0" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="691" y1="658" x2="621" y2="170" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="889,634 906,433 1053,347 1132,433 1115,634" fill="#7b4fb8" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="1002" y1="634" x2="1053" y2="347" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<text x="40" y="860" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" fill-opacity="0.85">Аметист, фото 3</text>
+<text x="1160" y="60" text-anchor="end" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.6">демо-изображение</text>
+</svg>

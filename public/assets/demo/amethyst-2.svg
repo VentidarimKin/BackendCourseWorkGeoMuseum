@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Аметист, фото 2">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1648"/><stop offset="1" stop-color="#6a3fa3"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#g)"/><polygon points="712,743 737,529 917,437 997,529 972,743" fill="#b38be6" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="842" y1="743" x2="917" y2="437" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="478,709 496,402 598,270 626,402 608,709" fill="#b38be6" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="543" y1="709" x2="598" y2="270" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="813,753 829,441 952,307 1007,441 991,753" fill="#b38be6" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="902" y1="753" x2="952" y2="307" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="120,587 136,367 284,273 368,367 352,587" fill="#b38be6" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="236" y1="587" x2="284" y2="273" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="769,634 783,304 923,163 1007,304 993,634" fill="#9b6fd1" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="881" y1="634" x2="923" y2="163" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<polygon points="294,607 283,334 371,217 499,334 510,607" fill="#c9a8f0" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<line x1="402" y1="607" x2="371" y2="217" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+<text x="40" y="860" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" fill-opacity="0.85">Аметист, фото 2</text>
+<text x="1160" y="60" text-anchor="end" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.6">демо-изображение</text>
+</svg>

@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace Museum\Infrastructure\Persistence;
 
 use Museum\Domain\Exhibit;
+use Museum\Domain\ExhibitPhoto;
 use Museum\Domain\ExhibitRepository;
 use PDO;
 
-/** Хранилище экспонатов в PostgreSQL (через PDO). */
+/** Хранилище экспонатов и их фотографий в PostgreSQL (через PDO). */
 final class PdoExhibitRepository implements ExhibitRepository
 {
     private const COLUMNS = 'id, title, type, description, age_period, find_place, hall,
-                             photo_path, model_path, model_format, is_featured';
+                             model_path, model_format, is_featured';
 
     public function __construct(private readonly PDO $pdo)
     {
@@ -24,8 +25,12 @@ final class PdoExhibitRepository implements ExhibitRepository
         $rows = $this->pdo->query(
             'SELECT ' . self::COLUMNS . ' FROM exhibits ORDER BY is_featured DESC, title'
         )->fetchAll();
+        $photos = $this->loadPhotos(null);
 
-        return array_map(fn (array $row): Exhibit => $this->toExhibit($row), $rows);
+        return array_map(
+            fn (array $row): Exhibit => $this->toExhibit($row, $photos[(int) $row['id']] ?? []),
+            $rows
+        );
     }
 
     public function findById(int $id): ?Exhibit
@@ -35,12 +40,43 @@ final class PdoExhibitRepository implements ExhibitRepository
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
         $row = $stmt->fetch();
+        if ($row === false) {
+            return null;
+        }
 
-        return $row === false ? null : $this->toExhibit($row);
+        return $this->toExhibit($row, $this->loadPhotos($id)[$id] ?? []);
     }
 
-    /** @param array<string, mixed> $row */
-    private function toExhibit(array $row): Exhibit
+    /**
+     * Фотографии всех экспонатов (null) или одного, сгруппированные по номеру экспоната.
+     *
+     * @return array<int, list<ExhibitPhoto>>
+     */
+    private function loadPhotos(?int $exhibitId): array
+    {
+        $sql = 'SELECT id, exhibit_id, path, caption FROM exhibit_photos';
+        if ($exhibitId === null) {
+            $rows = $this->pdo->query($sql . ' ORDER BY exhibit_id, sort_order, id')->fetchAll();
+        } else {
+            $stmt = $this->pdo->prepare($sql . ' WHERE exhibit_id = :id ORDER BY sort_order, id');
+            $stmt->bindValue(':id', $exhibitId, PDO::PARAM_INT);
+            $stmt->execute();
+            $rows = $stmt->fetchAll();
+        }
+
+        $result = [];
+        foreach ($rows as $row) {
+            $result[(int) $row['exhibit_id']][] = new ExhibitPhoto((int) $row['id'], $row['path'], $row['caption']);
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @param list<ExhibitPhoto> $photos
+     */
+    private function toExhibit(array $row, array $photos): Exhibit
     {
         return new Exhibit(
             (int) $row['id'],
@@ -50,7 +86,7 @@ final class PdoExhibitRepository implements ExhibitRepository
             $row['age_period'],
             $row['find_place'],
             $row['hall'],
-            $row['photo_path'],
+            $photos,
             $row['model_path'],
             $row['model_format'],
             in_array($row['is_featured'], [true, 't', 'true', 1, '1'], true),

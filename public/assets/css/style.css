@@ -29,7 +29,6 @@ img { max-width: 100%; height: auto; }
 
 /* Страница экспоната */
 .breadcrumbs { margin-bottom: 1rem; color: #666; font-size: .9rem; }
-.exhibit-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .exhibit-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
 .lead { font-size: 1.1rem; margin-top: 0; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; margin: 1.25rem 0 0; }
@@ -39,8 +38,7 @@ img { max-width: 100%; height: auto; }
 .model-viewer { min-height: 240px; display: flex; align-items: center; justify-content: center; background: #e6e2d8; border-radius: 8px; color: #7a7566; padding: 1rem; text-align: center; }
 
 @media (min-width: 720px) {
-    .exhibit-layout { grid-template-columns: 1fr 1fr; align-items: start; }
-}
+    }
 
 /* Информационные страницы */
 .note { margin-top: 2rem; color: #666; font-size: .9rem; font-style: italic; }
@@ -65,3 +63,30 @@ img { max-width: 100%; height: auto; }
 .news-item h2 { margin: .25rem 0 .5rem; font-size: 1.25rem; }
 .news-item p:last-child { margin-bottom: 0; }
 .badge--event { background: #f4e6c8; color: #7a5a14; }
+
+/* Карусель фотографий */
+.carousel { position: relative; margin: 1rem 0 1.5rem; border-radius: 10px; overflow: hidden; background: #e6e2d8; }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track:focus-visible { outline: 3px solid #2f6b4f; outline-offset: -3px; }
+.carousel-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+.carousel-slide img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 520px; object-fit: cover; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .45); color: #fff; font-size: 1.9rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 .2rem; }
+.carousel-btn:hover, .carousel-btn:focus-visible { background: rgba(0, 0, 0, .7); }
+.carousel-btn--prev { left: .75rem; }
+.carousel-btn--next { right: .75rem; }
+.carousel-counter { position: absolute; right: .75rem; bottom: .75rem; margin: 0; padding: .1rem .6rem; border-radius: 999px; background: rgba(0, 0, 0, .5); color: #fff; font-size: .85rem; }
+.exhibit-photo { width: 100%; aspect-ratio: 16 / 9; max-height: 520px; border-radius: 10px; margin: 1rem 0 1.5rem; }
+.exhibit-info { margin-top: .5rem; }
+
+/* Главная страница */
+.hero { padding: 1rem 0 .5rem; }
+.hero h1 { margin-top: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 0; }
+.btn { display: inline-block; padding: .6rem 1.25rem; border-radius: 8px; border: 2px solid #3b4a3f; color: #3b4a3f; text-decoration: none; font-weight: 600; background: transparent; }
+.btn:hover { background: rgba(59, 74, 63, .08); }
+.btn--primary { background: #3b4a3f; color: #fff; }
+.btn--primary:hover { background: #2f3b32; }
+.home-section { margin-top: 2.5rem; }
+.home-section h2 { margin-bottom: 1rem; }
+.news-item h3 { margin: .25rem 0 .5rem; font-size: 1.15rem; }

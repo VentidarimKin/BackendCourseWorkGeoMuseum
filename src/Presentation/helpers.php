@@ -46,3 +46,9 @@ function ru_date(DateTimeInterface $date): string
 
     return $date->format('j') . ' ' . $months[(int) $date->format('n')] . ' ' . $date->format('Y');
 }
+
+/** Адрес файла на сайте: пути в базе заданы от корня сайта (public) без начального «/». */
+function public_url(string $path): string
+{
+    return '/' . ltrim($path, '/');
+}

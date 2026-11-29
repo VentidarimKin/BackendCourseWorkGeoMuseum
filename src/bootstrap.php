@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use Museum\Application\GetExhibit;
 use Museum\Application\ListExhibits;
+use Museum\Application\ListFeaturedExhibits;
 use Museum\Application\ListNews;
 use Museum\Application\ListTicketTypes;
+use Museum\Application\ListUpcomingEvents;
 use Museum\Infrastructure\Database\Connection;
 use Museum\Infrastructure\Persistence\PdoExhibitRepository;
 use Museum\Infrastructure\Persistence\PdoNewsRepository;
@@ -48,11 +50,13 @@ $listExhibits = new ListExhibits($exhibits);
 $getExhibit = new GetExhibit($exhibits);
 $listTicketTypes = new ListTicketTypes($ticketTypes);
 $listNews = new ListNews($newsItems);
+$listFeatured = new ListFeaturedExhibits($exhibits);
+$listUpcomingEvents = new ListUpcomingEvents($newsItems);
 
 // Слой представления
 $museum = require dirname(__DIR__) . '/config/museum.php';
 $view = new View(dirname(__DIR__) . '/templates', ['museum' => $museum]);
-$home = new HomeController($listExhibits, $view);
+$home = new HomeController($listFeatured, $listUpcomingEvents, $view);
 $exhibitPages = new ExhibitController($listExhibits, $getExhibit, $view);
 $info = new InfoController($view);
 $tickets = new TicketController($listTicketTypes, $view);

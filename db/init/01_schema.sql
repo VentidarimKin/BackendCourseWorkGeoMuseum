@@ -9,7 +9,7 @@ CREATE TABLE exhibits (
     age_period   varchar(200),
     find_place   varchar(200),
     hall         varchar(100),
-    photo_path   varchar(255),
+    -- пути к файлам задаются от корня сайта (каталог public), например uploads/models/amethyst.stl
     model_path   varchar(255),
     model_format varchar(3)
                  CHECK (model_format IN ('fbx', 'obj', 'stl')),
@@ -18,6 +18,16 @@ CREATE TABLE exhibits (
     -- модель и её формат задаются вместе
     CHECK ((model_path IS NULL) = (model_format IS NULL))
 );
+
+-- Фотографии экспоната: у одного экспоната несколько фото, они листаются каруселью
+CREATE TABLE exhibit_photos (
+    id         integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    exhibit_id integer      NOT NULL REFERENCES exhibits (id) ON DELETE CASCADE,
+    path       varchar(255) NOT NULL,
+    caption    varchar(200),
+    sort_order integer      NOT NULL DEFAULT 0
+);
+CREATE INDEX exhibit_photos_exhibit_idx ON exhibit_photos (exhibit_id, sort_order);
 
 CREATE TABLE ticket_types (
     id          integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
