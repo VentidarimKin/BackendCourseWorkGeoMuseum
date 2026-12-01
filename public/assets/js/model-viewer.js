@@ -1,4 +1,4 @@
-// Просмотр 3D-модели экспоната на Three.js (форматы STL, OBJ, FBX).
+// Просмотр 3D-модели экспоната на Three.js (форматы STL, OBJ, FBX и GLB).
 // Библиотека лежит в проекте (public/assets/vendor/three), подключается через import map в шаблоне страницы.
 //
 // Управление: перетаскивание вращает модель; кнопки «+» и «−» или колесо мыши при зажатом Ctrl
@@ -16,6 +16,7 @@ function showMessage(root, text) {
 var LOADERS = {
     stl: function () { return import('three/addons/loaders/STLLoader.js').then(function (m) { return new m.STLLoader(); }); },
     obj: function () { return import('three/addons/loaders/OBJLoader.js').then(function (m) { return new m.OBJLoader(); }); },
+    glb: function () { return import('three/addons/loaders/GLTFLoader.js').then(function (m) { return new m.GLTFLoader(); }); },
     fbx: function () { return import('three/addons/loaders/FBXLoader.js').then(function (m) { return new m.FBXLoader(); }); }
 };
 
@@ -48,7 +49,7 @@ async function start(root) {
     if (format === 'stl') {
         object = new THREE.Mesh(loaded, material());
     } else {
-        object = loaded;
+        object = format === 'glb' ? loaded.scene : loaded;   // GLB отдаёт сцену внутри результата
         object.traverse(function (child) {
             if (!child.isMesh) { return; }
             if (!child.geometry.attributes.normal) { child.geometry.computeVertexNormals(); }

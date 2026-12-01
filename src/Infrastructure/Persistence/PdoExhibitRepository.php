@@ -13,7 +13,7 @@ use PDO;
 final class PdoExhibitRepository implements ExhibitRepository
 {
     private const COLUMNS = 'id, title, type, description, age_period, find_place, hall,
-                             model_path, model_format, is_featured';
+                             model_path, model_format, model_credit, is_featured';
 
     public function __construct(private readonly PDO $pdo)
     {
@@ -54,7 +54,7 @@ final class PdoExhibitRepository implements ExhibitRepository
      */
     private function loadPhotos(?int $exhibitId): array
     {
-        $sql = 'SELECT id, exhibit_id, path, caption FROM exhibit_photos';
+        $sql = 'SELECT id, exhibit_id, path, caption, credit FROM exhibit_photos';
         if ($exhibitId === null) {
             $rows = $this->pdo->query($sql . ' ORDER BY exhibit_id, sort_order, id')->fetchAll();
         } else {
@@ -66,7 +66,7 @@ final class PdoExhibitRepository implements ExhibitRepository
 
         $result = [];
         foreach ($rows as $row) {
-            $result[(int) $row['exhibit_id']][] = new ExhibitPhoto((int) $row['id'], $row['path'], $row['caption']);
+            $result[(int) $row['exhibit_id']][] = new ExhibitPhoto((int) $row['id'], $row['path'], $row['caption'], $row['credit']);
         }
 
         return $result;
@@ -89,6 +89,7 @@ final class PdoExhibitRepository implements ExhibitRepository
             $photos,
             $row['model_path'],
             $row['model_format'],
+            $row['model_credit'],
             in_array($row['is_featured'], [true, 't', 'true', 1, '1'], true),
         );
     }

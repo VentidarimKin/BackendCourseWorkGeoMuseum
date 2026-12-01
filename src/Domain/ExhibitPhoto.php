@@ -11,6 +11,7 @@ final class ExhibitPhoto
         public readonly int $id,
         public readonly string $path,
         public readonly ?string $caption,
+        public readonly ?string $credit = null,
     ) {
     }
 }

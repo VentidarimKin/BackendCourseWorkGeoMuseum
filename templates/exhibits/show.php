@@ -20,7 +20,11 @@ $facts = [
         $photos = $exhibit->photos;
         $altBase = $exhibit->title;
         require __DIR__ . '/../partials/carousel.php';
+        $credits = array_unique(array_filter(array_map(static fn ($p): ?string => $p->credit, $photos)));
         ?>
+        <?php if ($credits !== []): ?>
+            <p class="meta credit">Фото: <?= e(implode('; ', $credits)) ?></p>
+        <?php endif; ?>
     <?php else: ?>
         <div class="exhibit-photo exhibit-photo--empty" aria-hidden="true">Фото нет</div>
     <?php endif; ?>
@@ -48,6 +52,9 @@ $facts = [
             <noscript><p class="meta">Для просмотра 3D-модели нужен включённый JavaScript.</p></noscript>
             <p class="meta">Перетащите модель мышью, чтобы повернуть. Приближение: кнопки «+» и «−»
                 или колесо мыши с зажатой клавишей Ctrl. Обычная прокрутка листает страницу.</p>
+            <?php if ($exhibit->modelCredit): ?>
+                <p class="meta credit">3D-модель: <?= e($exhibit->modelCredit) ?></p>
+            <?php endif; ?>
         </section>
         <script type="importmap">
         {

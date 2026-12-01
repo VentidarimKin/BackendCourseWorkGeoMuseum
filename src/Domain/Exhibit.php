@@ -21,6 +21,7 @@ final class Exhibit
         public readonly array $photos,
         public readonly ?string $modelPath,
         public readonly ?string $modelFormat,
+        public readonly ?string $modelCredit,
         public readonly bool $isFeatured,
     ) {
     }

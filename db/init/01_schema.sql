@@ -12,7 +12,8 @@ CREATE TABLE exhibits (
     -- пути к файлам задаются от корня сайта (каталог public), например uploads/models/amethyst.stl
     model_path   varchar(255),
     model_format varchar(3)
-                 CHECK (model_format IN ('fbx', 'obj', 'stl')),
+                 CHECK (model_format IN ('fbx', 'obj', 'stl', 'glb')),
+    model_credit varchar(300),
     is_featured  boolean      NOT NULL DEFAULT false,
     created_at   timestamptz  NOT NULL DEFAULT now(),
     -- модель и её формат задаются вместе
@@ -25,6 +26,7 @@ CREATE TABLE exhibit_photos (
     exhibit_id integer      NOT NULL REFERENCES exhibits (id) ON DELETE CASCADE,
     path       varchar(255) NOT NULL,
     caption    varchar(200),
+    credit     varchar(300),
     sort_order integer      NOT NULL DEFAULT 0
 );
 CREATE INDEX exhibit_photos_exhibit_idx ON exhibit_photos (exhibit_id, sort_order);

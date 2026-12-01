@@ -1,27 +1,26 @@
 -- Демонстрационные данные (вымышленная подборка для показа работы сайта)
 
-INSERT INTO exhibits (title, type, description, age_period, find_place, hall, model_path, model_format, is_featured) VALUES
+INSERT INTO exhibits (title, type, description, age_period, find_place, hall, model_path, model_format, model_credit, is_featured) VALUES
 ('Аметист', 'mineral',
  'Аметист — фиолетовая разновидность кварца. Цвет ему дают примеси железа: оттенок меняется от бледно-сиреневого до насыщенно-фиолетового. Твёрдость по шкале Мооса равна 7, поэтому камень широко используют в ювелирном деле.',
  NULL, 'Бразилия, Уругвай, Замбия, Россия (Урал)', 'Зал минералов',
- 'assets/demo/models/amethyst-cluster.stl', 'stl', true),
+ 'assets/demo/models/amethyst-cluster.glb', 'glb',
+ 'Egor (@evolkov), Sketchfab, лицензия CC BY-NC 4.0, sketchfab.com/3d-models/amethyst-cluster-scan-52d2f1aa86b1433a8387d6376d094e88', true),
 ('Малахит', 'mineral',
  'Малахит — минерал зелёного цвета, основной карбонат меди. Образует натёчные массы с концентрическим полосчатым узором. Относительно мягок (твёрдость 3,5–4) и хорошо полируется, поэтому ценится как поделочный камень.',
  NULL, 'Демократическая Республика Конго, Россия (Урал), Намибия, США', 'Зал минералов',
- 'assets/demo/models/malachite-blobs.obj', 'obj', true),
+ 'assets/demo/models/malachite-blobs.obj', 'obj', NULL, true),
 ('Трилобиты', 'fossil',
  'Трилобиты — вымершая группа морских членистоногих. Жили в палеозойскую эру, примерно от 520 до 250 миллионов лет назад. Тело разделено на три продольные доли, отсюда название.',
  'Палеозой (от кембрия до перми)', 'Морские отложения палеозоя на всех континентах', 'Зал палеонтологии',
- NULL, NULL, true);
+ NULL, NULL, NULL, true);
 
 -- Фотографии: пока демонстрационные картинки, настоящие фото добавляются через раздел администратора
 INSERT INTO exhibit_photos (exhibit_id, path, caption, sort_order)
 SELECT e.id, v.path, v.caption, v.sort_order
 FROM (VALUES
-    ('Аметист', 'assets/demo/amethyst-1.svg', 'Аметист, фото 1', 1),
-    ('Аметист', 'assets/demo/amethyst-2.svg', 'Аметист, фото 2', 2),
-    ('Аметист', 'assets/demo/amethyst-3.svg', 'Аметист, фото 3', 3),
-    ('Аметист', 'assets/demo/amethyst-4.svg', 'Аметист, фото 4', 4),
+    ('Аметист', 'assets/demo/amethyst-solo-crystal.jpg', 'Одиночный кристалл аметиста на подставке', 1),
+    ('Аметист', 'assets/demo/amethyst-geode.jpg', 'Жеода с кристаллами аметиста в разрезе', 2),
     ('Малахит', 'assets/demo/malachite-1.svg', 'Малахит, фото 1', 1),
     ('Малахит', 'assets/demo/malachite-2.svg', 'Малахит, фото 2', 2),
     ('Малахит', 'assets/demo/malachite-3.svg', 'Малахит, фото 3', 3),
