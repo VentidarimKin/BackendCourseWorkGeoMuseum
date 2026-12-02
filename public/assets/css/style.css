@@ -100,3 +100,21 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 600px) { .model-viewer { height: 320px; } }
 
 .credit { font-size: .8rem; }
+
+/* Раздел администратора */
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.inline-form { display: inline-flex; align-items: center; gap: .6rem; margin: 0; }
+.form { background: #fff; border-radius: 8px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); max-width: 640px; }
+.form-row { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+.form-row label, .form-files legend { font-weight: 600; }
+.form-row input[type="text"], .form-row input[type="password"], .form-row select, .form-row textarea { font: inherit; padding: .5rem .6rem; border: 1px solid #b8b3a6; border-radius: 6px; background: #fff; }
+.form-row input:focus-visible, .form-row select:focus-visible, .form-row textarea:focus-visible { outline: 3px solid #b9d0c2; border-color: #2f6b4f; }
+.form-row--check { flex-direction: row; align-items: center; gap: .5rem; }
+.form-files { border: 1px solid #ddd8cc; border-radius: 8px; margin: 0 0 1rem; padding: .75rem 1rem 0; }
+.form-error { background: #fbe9e7; color: #8a2a1d; border-radius: 8px; padding: .6rem 1rem; margin: 1rem 0; max-width: 640px; }
+.form-error ul { margin: 0; padding-left: 1.2rem; }
+.form-notice { background: #e3efe8; color: #2f4a3b; border-radius: 8px; padding: .6rem 1rem; margin: 1rem 0; }
+.actions { white-space: nowrap; }
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: #a3301f; text-decoration: underline; cursor: pointer; }
+.site-footer a { color: inherit; }
+

@@ -22,8 +22,19 @@ final class Router
 
     public function get(string $pattern, callable $handler): void
     {
+        $this->add('GET', $pattern, $handler);
+    }
+
+    /** Маршрут для отправки форм (данные приходят методом POST). */
+    public function post(string $pattern, callable $handler): void
+    {
+        $this->add('POST', $pattern, $handler);
+    }
+
+    private function add(string $method, string $pattern, callable $handler): void
+    {
         $this->routes[] = [
-            'method' => 'GET',
+            'method' => $method,
             'regex' => $this->compile($pattern),
             'handler' => $handler,
         ];

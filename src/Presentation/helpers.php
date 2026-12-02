@@ -52,3 +52,9 @@ function public_url(string $path): string
 {
     return '/' . ltrim($path, '/');
 }
+
+/** Скрытое поле с маркером защиты формы от отправки с чужого сайта. */
+function csrf_field(string $token): string
+{
+    return '<input type="hidden" name="csrf" value="' . e($token) . '">';
+}

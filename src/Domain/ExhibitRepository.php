@@ -14,4 +14,21 @@ interface ExhibitRepository
     public function findAll(): array;
 
     public function findById(int $id): ?Exhibit;
+
+    /**
+     * Создаёт экспонат вместе с новыми фотографиями (одной операцией) и возвращает его номер.
+     *
+     * @param list<string> $photoPaths пути к уже сохранённым файлам фотографий
+     */
+    public function create(ExhibitData $data, array $photoPaths, ?string $photoCredit): int;
+
+    /**
+     * Изменяет экспонат и добавляет новые фотографии после уже имеющихся. Возвращает false, если экспоната нет.
+     *
+     * @param list<string> $photoPaths
+     */
+    public function update(int $id, ExhibitData $data, array $photoPaths, ?string $photoCredit): bool;
+
+    /** Удаляет экспонат; его фотографии удаляются вместе с ним. Возвращает false, если экспоната нет. */
+    public function delete(int $id): bool;
 }

@@ -42,6 +42,7 @@ $isActive = static fn (string $href): bool => $href === '/'
 <footer class="site-footer">
     <p><?= e($museum['name']) ?></p>
     <p>Учебный проект. Данные демонстрационные.</p>
+    <p><a href="/admin/login">Вход для сотрудников</a></p>
 </footer>
 </body>
 </html>
