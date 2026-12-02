@@ -6,6 +6,7 @@ namespace Museum\Presentation\Http;
 
 use Museum\Application\AuthenticateAdmin;
 use Museum\Application\DeleteExhibit;
+use Museum\Application\DeleteExhibitPhoto;
 use Museum\Application\GetExhibit;
 use Museum\Application\ListExhibits;
 use Museum\Application\SaveExhibit;
@@ -27,6 +28,7 @@ final class AdminController
         private readonly GetExhibit $getExhibit,
         private readonly SaveExhibit $saveExhibit,
         private readonly DeleteExhibit $deleteExhibit,
+        private readonly DeleteExhibitPhoto $deleteExhibitPhoto,
         private readonly AdminSession $session,
         private readonly View $view,
     ) {
@@ -181,6 +183,25 @@ final class AdminController
         return $this->redirect('/admin/exhibits');
     }
 
+    /** @param array<string, string> $params */
+    public function deletePhoto(array $params = []): string
+    {
+        if (!$this->session->isAuthenticated()) {
+            return $this->redirect('/admin/login');
+        }
+        if (!$this->session->checkCsrf($this->post('csrf'))) {
+            return $this->forbidden();
+        }
+        $exhibitId = $this->idFrom($params['id'] ?? '');
+        $photoId = $this->idFrom($params['photo_id'] ?? '');
+        if ($exhibitId === null || $photoId === null || !$this->deleteExhibitPhoto->execute($exhibitId, $photoId)) {
+            return $this->notFound();
+        }
+        $this->session->flash('Фотография удалена.');
+
+        return $this->redirect('/admin/exhibits/' . $exhibitId . '/edit');
+    }
+
     private function findExhibit(string $rawId): ?\Museum\Domain\Exhibit
     {
         $id = $this->idFrom($rawId);
@@ -269,6 +290,7 @@ final class AdminController
             'values' => $values,
             'errors' => $errors,
             'csrf' => $this->session->csrfToken(),
+            'flash' => $this->session->pullFlash(),
         ], $exhibit === null ? 'Новый экспонат' : 'Изменение экспоната');
     }
 

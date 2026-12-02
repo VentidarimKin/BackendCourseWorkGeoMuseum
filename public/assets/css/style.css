@@ -117,4 +117,9 @@ img { max-width: 100%; height: auto; }
 .actions { white-space: nowrap; }
 .link-button { background: none; border: 0; padding: 0; font: inherit; color: #a3301f; text-decoration: underline; cursor: pointer; }
 .site-footer a { color: inherit; }
+.photo-manage { margin: 1rem 0; }
+.photo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.photo-list li { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+.photo-list img { object-fit: cover; border-radius: 6px; background: #e6e2d8; }
+.photo-list form { margin: 0; }
 

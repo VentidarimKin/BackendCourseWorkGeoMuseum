@@ -31,4 +31,10 @@ interface ExhibitRepository
 
     /** Удаляет экспонат; его фотографии удаляются вместе с ним. Возвращает false, если экспоната нет. */
     public function delete(int $id): bool;
+
+    /**
+     * Удаляет одну фотографию экспоната из базы. Возвращает путь к её файлу или null, если такой фотографии
+     * у этого экспоната нет.
+     */
+    public function deletePhoto(int $exhibitId, int $photoId): ?string;
 }

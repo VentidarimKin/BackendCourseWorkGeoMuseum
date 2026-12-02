@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Museum\Application\AuthenticateAdmin;
 use Museum\Application\DeleteExhibit;
+use Museum\Application\DeleteExhibitPhoto;
 use Museum\Application\GetExhibit;
 use Museum\Application\ListExhibits;
 use Museum\Application\ListFeaturedExhibits;
@@ -64,6 +65,7 @@ $listUpcomingEvents = new ListUpcomingEvents($newsItems);
 $authenticateAdmin = new AuthenticateAdmin($admins);
 $saveExhibit = new SaveExhibit($exhibits, $files);
 $deleteExhibit = new DeleteExhibit($exhibits, $files);
+$deleteExhibitPhoto = new DeleteExhibitPhoto($exhibits, $files);
 
 // Слой представления
 $museum = require dirname(__DIR__) . '/config/museum.php';
@@ -74,7 +76,7 @@ $info = new InfoController($view);
 $tickets = new TicketController($listTicketTypes, $view);
 $news = new NewsController($listNews, $view);
 $adminPages = new AdminController(
-    $authenticateAdmin, $listExhibits, $getExhibit, $saveExhibit, $deleteExhibit, new AdminSession(), $view
+    $authenticateAdmin, $listExhibits, $getExhibit, $saveExhibit, $deleteExhibit, $deleteExhibitPhoto, new AdminSession(), $view
 );
 
 $router = new Router($view);
@@ -97,5 +99,6 @@ $router->get('/admin/exhibits/{id:\d+}/edit', [$adminPages, 'form']);
 $router->post('/admin/exhibits', [$adminPages, 'save']);
 $router->post('/admin/exhibits/{id:\d+}', [$adminPages, 'save']);
 $router->post('/admin/exhibits/{id:\d+}/delete', [$adminPages, 'delete']);
+$router->post('/admin/exhibits/{id:\d+}/photos/{photo_id:\d+}/delete', [$adminPages, 'deletePhoto']);
 
 return $router;

@@ -160,6 +160,20 @@ final class PdoExhibitRepository implements ExhibitRepository
         return $stmt->rowCount() > 0;
     }
 
+    public function deletePhoto(int $exhibitId, int $photoId): ?string
+    {
+        // Условие по обоим номерам не даёт удалить фотографию другого экспоната
+        $stmt = $this->pdo->prepare(
+            'DELETE FROM exhibit_photos WHERE id = :id AND exhibit_id = :exhibit_id RETURNING path'
+        );
+        $stmt->bindValue(':id', $photoId, PDO::PARAM_INT);
+        $stmt->bindValue(':exhibit_id', $exhibitId, PDO::PARAM_INT);
+        $stmt->execute();
+        $path = $stmt->fetchColumn();
+
+        return $path === false ? null : (string) $path;
+    }
+
     /** Значения передаются отдельно от текста запроса; логическое значение задаётся явно (PARAM_BOOL). */
     private function bindData(PDOStatement $stmt, ExhibitData $data): void
     {

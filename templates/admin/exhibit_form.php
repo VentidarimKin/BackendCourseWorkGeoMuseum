@@ -3,6 +3,7 @@
 /** @var array<string, mixed> $values */
 /** @var list<string> $errors */
 /** @var string $csrf */
+/** @var string|null $flash */
 
 $isNew = $exhibit === null;
 $action = $isNew ? '/admin/exhibits' : '/admin/exhibits/' . (int) $exhibit->id;
@@ -12,6 +13,29 @@ $action = $isNew ? '/admin/exhibits' : '/admin/exhibits/' . (int) $exhibit->id;
     <span><?= $isNew ? 'Новый экспонат' : e($exhibit->title) ?></span>
 </nav>
 <h1><?= $isNew ? 'Новый экспонат' : 'Изменение экспоната' ?></h1>
+
+<?php if ($flash !== null): ?>
+    <p class="form-notice" role="status"><?= e($flash) ?></p>
+<?php endif; ?>
+
+<?php if (!$isNew && $exhibit->photos !== []): ?>
+    <section class="photo-manage" aria-labelledby="photo-manage-title">
+        <h2 id="photo-manage-title">Имеющиеся фотографии</h2>
+        <ul class="photo-list">
+            <?php foreach ($exhibit->photos as $number => $photo): ?>
+                <li>
+                    <img src="<?= e(public_url($photo->path)) ?>" alt="Фотография <?= (int) $number + 1 ?>" width="96" height="96">
+                    <span class="meta">Фото <?= (int) $number + 1 ?></span>
+                    <form method="post" action="/admin/exhibits/<?= (int) $exhibit->id ?>/photos/<?= (int) $photo->id ?>/delete"
+                          onsubmit="return confirm('Удалить эту фотографию?');">
+                        <?= csrf_field($csrf) ?>
+                        <button class="link-button" type="submit">Удалить</button>
+                    </form>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+<?php endif; ?>
 
 <?php if ($errors !== []): ?>
     <div class="form-error" role="alert">
@@ -62,7 +86,7 @@ $action = $isNew ? '/admin/exhibits' : '/admin/exhibits/' . (int) $exhibit->id;
     <fieldset class="form-files">
         <legend>Фотографии</legend>
         <?php if (!$isNew && $exhibit->photos !== []): ?>
-            <p class="meta">Уже добавлено: <?= count($exhibit->photos) ?>. Новые фотографии добавляются после имеющихся.</p>
+            <p class="meta">Новые фотографии добавляются после имеющихся (текущие показаны выше, там же их можно удалить).</p>
         <?php endif; ?>
         <div class="form-row">
             <label for="photos">Файлы JPG, PNG или WebP, до 5 МБ каждый</label>
