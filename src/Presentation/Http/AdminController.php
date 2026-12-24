@@ -143,6 +143,9 @@ final class AdminController
             $values['is_featured']
         );
         $errors = $data->errors();
+        if (mb_strlen($values['photo_credit']) > 300) {
+            $errors[] = 'Поле «Автор и источник новых фотографий» не должно быть длиннее 300 символов.';
+        }
         if ($errors !== []) {
             http_response_code(422);
             return $this->renderForm($exhibit, $values, $errors);
@@ -194,10 +197,18 @@ final class AdminController
         }
         $exhibitId = $this->idFrom($params['id'] ?? '');
         $photoId = $this->idFrom($params['photo_id'] ?? '');
-        if ($exhibitId === null || $photoId === null || !$this->deleteExhibitPhoto->execute($exhibitId, $photoId)) {
+        if ($exhibitId === null || $photoId === null) {
             return $this->notFound();
         }
-        $this->session->flash('Фотография удалена.');
+        $status = $this->deleteExhibitPhoto->execute($exhibitId, $photoId);
+        if ($status === DeleteExhibitPhoto::STATUS_NOT_FOUND) {
+            return $this->notFound();
+        }
+        if ($status === DeleteExhibitPhoto::STATUS_FILE_ERROR) {
+            $this->session->flash('Запись фотографии удалена из базы, но файл не удалось удалить с диска.');
+        } else {
+            $this->session->flash('Фотография удалена.');
+        }
 
         return $this->redirect('/admin/exhibits/' . $exhibitId . '/edit');
     }

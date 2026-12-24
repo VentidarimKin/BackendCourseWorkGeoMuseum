@@ -64,16 +64,18 @@ final class LocalFileStorage implements FileStorage
         return new StoredModel($this->move($file, self::MODEL_DIR, $format), $format);
     }
 
-    public function delete(string $path): void
+    public function delete(string $path): bool
     {
         // Удаляются только файлы, которые создало это хранилище (случайное имя в каталогах загрузок)
         if (preg_match('#^uploads/(photos|models)/[0-9a-f]{32}\.[a-z]{3,4}$#', $path) !== 1) {
-            return;
+            return true;
         }
         $full = $this->publicDir . '/' . $path;
-        if (is_file($full)) {
-            @unlink($full);
+        if (!is_file($full)) {
+            return true;
         }
+
+        return @unlink($full);
     }
 
     private function checkUpload(UploadedFile $file, int $limit): void
@@ -100,15 +102,31 @@ final class LocalFileStorage implements FileStorage
         return strtolower(pathinfo($file->name, PATHINFO_EXTENSION));
     }
 
-    /** Грубая проверка содержимого: сигнатура файла должна соответствовать заявленному формату. */
+    /** Проверка заголовка и базовой структуры файла для заявленного формата 3D-модели. */
     private function looksLike(string $format, string $tmpPath, int $size): bool
     {
         $head = (string) file_get_contents($tmpPath, false, null, 0, 65536);
         switch ($format) {
             case 'glb':
-                return str_starts_with($head, 'glTF');
+                // GLB v2: 12-байтный заголовок (magic, version, total length) + первый чанк JSON (0x4E4F534A)
+                if ($size < 20 || strlen($head) < 20) {
+                    return false;
+                }
+                $header = unpack('a4magic/Vversion/Vlength/VchunkLength/VchunkType', substr($head, 0, 20));
+                return is_array($header)
+                    && $header['magic'] === 'glTF'
+                    && $header['version'] === 2
+                    && $header['length'] === $size
+                    && $header['chunkType'] === 0x4E4F534A
+                    && $header['chunkLength'] > 0
+                    && (20 + $header['chunkLength']) <= $size;
             case 'fbx':
-                return str_starts_with($head, 'Kernel FBX binary') || str_contains(substr($head, 0, 512), '; FBX');
+                // Двоичный FBX: заголовок Kaydara FBX Binary\x20\x00\x1a\x00 и номер версии (uint32, 7000–7700)
+                if (strlen($head) >= 27 && str_starts_with($head, "Kaydara FBX Binary\x20\x00\x1a\x00")) {
+                    $ver = unpack('Vversion', substr($head, 23, 4));
+                    return is_array($ver) && $ver['version'] >= 7000 && $ver['version'] <= 7700;
+                }
+                return str_contains(substr($head, 0, 512), '; FBX');
             case 'obj':
                 return !str_contains($head, "\0") && preg_match('/^v\s+-?[0-9.]/m', $head) === 1;
             case 'stl':

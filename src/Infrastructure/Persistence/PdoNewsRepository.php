@@ -22,6 +22,32 @@ final class PdoNewsRepository implements NewsRepository
             'SELECT id, title, body, kind, published_at FROM news ORDER BY published_at DESC, id DESC'
         )->fetchAll();
 
+        return $this->mapRows($rows);
+    }
+
+    public function findPage(int $limit, int $offset): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT id, title, body, kind, published_at FROM news ORDER BY published_at DESC, id DESC LIMIT :limit OFFSET :offset'
+        );
+        $stmt->bindValue(':limit', max(1, $limit), PDO::PARAM_INT);
+        $stmt->bindValue(':offset', max(0, $offset), PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $this->mapRows($stmt->fetchAll());
+    }
+
+    public function countAll(): int
+    {
+        return (int) $this->pdo->query('SELECT COUNT(*) FROM news')->fetchColumn();
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     * @return list<NewsItem>
+     */
+    private function mapRows(array $rows): array
+    {
         return array_map(
             static fn (array $row): NewsItem => new NewsItem(
                 (int) $row['id'],

@@ -36,8 +36,6 @@ img { max-width: 100%; height: auto; }
 .facts dd { margin: 0; font-weight: 600; }
 .model-section { margin-top: 2rem; }
 
-@media (min-width: 720px) {
-    }
 
 /* Информационные страницы */
 .note { margin-top: 2rem; color: #666; font-size: .9rem; font-style: italic; }
@@ -123,3 +121,11 @@ img { max-width: 100%; height: auto; }
 .photo-list img { object-fit: cover; border-radius: 6px; background: #e6e2d8; }
 .photo-list form { margin: 0; }
 
+
+/* Постраничная навигация (лента новостей) */
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.5rem; }
+.pagination a, .pagination span { display: inline-block; padding: .35rem .75rem; border-radius: 6px; text-decoration: none; font-size: .95rem; }
+.pagination a { background: #fff; color: #2f6b4f; box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
+.pagination a:hover { background: #e3efe8; }
+.pagination .is-current { background: #3b4a3f; color: #fff; font-weight: 600; }
+.pagination .is-disabled { color: #999; background: #ece8df; }

@@ -21,6 +21,9 @@ interface FileStorage
      */
     public function saveModel(UploadedFile $file): StoredModel;
 
-    /** Удаляет файл, ранее сохранённый этим хранилищем; другие пути (например, демонстрационные файлы) не трогает. */
-    public function delete(string $path): void;
+    /**
+     * Удаляет файл, ранее сохранённый этим хранилищем; другие пути (например, демонстрационные файлы) не трогает.
+     * Возвращает true, если файл удалён, отсутствует или не управляется хранилищем, и false при ошибке удаления.
+     */
+    public function delete(string $path): bool;
 }

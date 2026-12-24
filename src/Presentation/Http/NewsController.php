@@ -7,7 +7,7 @@ namespace Museum\Presentation\Http;
 use Museum\Application\ListNews;
 use Museum\Presentation\View;
 
-/** Страница «Новости и события». */
+/** Страница «Новости и события» с постраничным выводом. */
 final class NewsController
 {
     public function __construct(
@@ -19,6 +19,14 @@ final class NewsController
     /** @param array<string, string> $params */
     public function index(array $params = []): string
     {
-        return $this->view->render('news', ['news' => $this->listNews->execute()], 'Новости и события');
+        $rawPage = $_GET['page'] ?? '1';
+        $page = is_string($rawPage) && ctype_digit($rawPage) ? (int) $rawPage : 1;
+        $result = $this->listNews->execute($page, ListNews::DEFAULT_PER_PAGE);
+
+        return $this->view->render('news', [
+            'news' => $result['items'],
+            'page' => $result['page'],
+            'totalPages' => $result['totalPages'],
+        ], 'Новости и события');
     }
 }

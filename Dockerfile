@@ -7,9 +7,8 @@ RUN apt-get update \
     && docker-php-ext-install pdo_pgsql \
     && rm -rf /var/lib/apt/lists/*
 
-# Настройки PHP: на время разработки берём php.ini-development (ошибки видны на странице).
-# Перед сдачей проекта заменить на php.ini-production.
-RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
+# Настройки PHP: используем php.ini-production (без вывода внутренних ошибок пользователю).
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY docker/php/app.ini $PHP_INI_DIR/conf.d/app.ini
 
 # Корень сайта: каталог public, все несуществующие адреса уходят в index.php
